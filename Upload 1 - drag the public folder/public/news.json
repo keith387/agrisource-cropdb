@@ -1,0 +1,640 @@
+{
+ "schema": 1,
+ "updated": "2026-11-23",
+ "generatedBy": "Claude research agent (first run, Nov 23, 2026)",
+ "items": [
+  {
+   "date": "2026-11-20",
+   "source": "USDA RMA",
+   "title": "PM-26-076: Reinstating the Prevented Planting +5 percent (PF) additional coverage option",
+   "url": "https://www.rma.usda.gov/policy-procedure/bulletins-memos/product-management-bulletin/pm-26-076-reinstating-prevented",
+   "summary": "RMA reinstates the optional Prevented Planting +5% (PF) coverage that the Expanding Access to Risk Protection rule had removed. For crops with a November 30, 2026 contract change date it returns for the 2027 crop year; for all other crops in 2028. Producers must have carried PF when it was last available and must re-elect it by the sales closing date; insurers verify prior PF coverage.",
+   "why": "Spring crops such as corn and soybeans commonly have a November 30 contract change date (confirm for your counties). Identify policyholders who previously carried PF and get the election in before the 2027 sales closing date.",
+   "crops": [
+    "Corn",
+    "Soybeans",
+    "Wheat"
+   ],
+   "states": [],
+   "topics": [
+    "Prevented planting",
+    "Policy change",
+    "2027 crop year"
+   ],
+   "impact": "high"
+  },
+  {
+   "date": "2026-11-20",
+   "source": "USDA RMA",
+   "title": "Enhanced Coverage Option (ECO) Endorsement Insurance Standards Handbook published",
+   "url": "https://www.rma.usda.gov/news-events/rma-latest-announcements",
+   "summary": "RMA published the updated ECO Endorsement Insurance Standards Handbook alongside the 2027 Crop Insurance Handbook and Prevented Planting Standards Handbook.",
+   "why": "Procedures for the fast-growing ECO endorsement for the next crop year; review before the 2027 sales season.",
+   "crops": [
+    "Corn",
+    "Soybeans",
+    "Wheat"
+   ],
+   "states": [],
+   "topics": [
+    "ECO",
+    "Procedures",
+    "2027 crop year"
+   ],
+   "impact": "medium"
+  },
+  {
+   "date": "2026-11-17",
+   "source": "USDA Weekly Weather and Crop Bulletin",
+   "title": "Harvest nearly complete: about 12% of U.S. corn left to harvest by November 15",
+   "url": "https://esmis.nal.usda.gov/sites/default/release-files/796150/wwcb4626.pdf",
+   "summary": "The November 17 Weekly Weather and Crop Bulletin reports favorable late-season fieldwork across much of the Plains and western Corn Belt, with only about 12% of U.S. corn still to be harvested by November 15.",
+   "why": "Late-harvested acres are where yield estimates can still move; final county yields and claims follow harvest.",
+   "crops": [
+    "Corn"
+   ],
+   "states": [],
+   "topics": [
+    "Harvest progress",
+    "Weather"
+   ],
+   "impact": "low"
+  },
+  {
+   "date": "2026-11-10",
+   "source": "USDA NASS",
+   "title": "Crop Production: U.S. corn yield cut to 179.6 bu/ac; record soybean crop at 53.3 bu/ac",
+   "url": "https://esmis.nal.usda.gov/sites/default/release-files/796144/crop1126.txt",
+   "summary": "NASS forecasts U.S. corn at 179.6 bu/ac (2025: 186.5) and 15.89 billion bushels, and soybeans at 53.3 bu/ac (2025: 53.0) and a record 4.57 billion bushels. State corn yields fall sharply in Kansas (124 vs 145), North Dakota (129 vs 158), South Dakota (153 vs 171), Illinois (200 vs 214) and Nebraska (184 vs 194), while Iowa (219), Ohio (200) and Kentucky (189) are up. Kansas soybeans are forecast at 30 bu/ac (2025: 48.5).",
+   "why": "The states with the biggest yield shortfalls carry large insured liability and are where 2026 claims are concentrating (see the baseline table).",
+   "crops": [
+    "Corn",
+    "Soybeans"
+   ],
+   "states": [
+    "IL",
+    "IN",
+    "IA",
+    "KS",
+    "KY",
+    "MI",
+    "MN",
+    "MO",
+    "NE",
+    "ND",
+    "OH",
+    "SD",
+    "WI"
+   ],
+   "topics": [
+    "Yields",
+    "Crop report"
+   ],
+   "impact": "high"
+  },
+  {
+   "date": "2026-11-10",
+   "source": "USDA WAOB (WASDE)",
+   "title": "WASDE: smaller corn crop and lower ending stocks; soybean stocks trimmed to 300 million bushels",
+   "url": "https://esmis.nal.usda.gov/sites/default/release-files/796142/wasde1126.pdf",
+   "summary": "The November WASDE lowers 2026/27 U.S. corn production by 141 million bushels to 15.9 billion, with ending stocks cut to 1.758 billion bushels (stocks-to-use just above 10%) and a season-average farm price of $4.60. Soybean production rises 12 million bushels to 4.6 billion, but higher exports cut ending stocks 15 million to 300 million bushels; the season-average soybean price is $12.10.",
+   "why": "Tighter balance sheets feed into futures prices, which set 2027 projected prices for Revenue Protection during the February price discovery period.",
+   "crops": [
+    "Corn",
+    "Soybeans",
+    "Wheat"
+   ],
+   "states": [],
+   "topics": [
+    "Supply and demand",
+    "Prices"
+   ],
+   "impact": "high"
+  },
+  {
+   "date": "2026-10-23",
+   "source": "USDA NASS",
+   "title": "Crop Production reissued with corrected September corn yields for Kansas and Nebraska",
+   "url": "https://esmis.nal.usda.gov/sites/default/release-files/796123/crop1026.txt",
+   "summary": "NASS reissued the October Crop Production report on October 23 to reflect corrections to the September 2026 corn yield forecasts for Kansas, Nebraska and the United States.",
+   "why": "If you used September state yield forecasts for Kansas or Nebraska, refresh them with the corrected figures.",
+   "crops": [
+    "Corn"
+   ],
+   "states": [
+    "KS",
+    "NE"
+   ],
+   "topics": [
+    "Yields",
+    "Data correction"
+   ],
+   "impact": "low"
+  },
+  {
+   "date": "2026-10-01",
+   "source": "USDA RMA / FSA",
+   "title": "USDA offers disaster assistance to Minnesota producers affected by flooding",
+   "url": "https://www.rma.usda.gov/news-events/news/2026/st-paul-minnesota/usda-offers-disaster-assistance-agricultural-producers-3",
+   "summary": "USDA outlined help for Minnesota producers hit by recent flooding. Crop damage must be reported to the crop insurance agent within 72 hours of discovery and followed up in writing within 15 days. 2026 losses under the Livestock Indemnity Program and ELAP must be filed with FSA by March 1, 2027; emergency loans are available in designated counties.",
+   "why": "Check that Minnesota insureds with flood damage have filed notices of loss on time and know the FSA program deadlines.",
+   "crops": [
+    "Corn",
+    "Soybeans",
+    "Wheat"
+   ],
+   "states": [
+    "MN"
+   ],
+   "topics": [
+    "Disaster assistance",
+    "Notice of loss",
+    "Flooding"
+   ],
+   "impact": "medium"
+  },
+  {
+   "date": "",
+   "source": "USDA RMA",
+   "title": "PM-26-036: ECO, MCO and SCO endorsement changes for the 2027 and later crop years",
+   "url": "https://www.rma.usda.gov/policy-procedure/bulletins-memos/product-management-bulletin/pm-26-036-enhanced-coverage-option",
+   "summary": "Beginning with the 2027 crop year (crops with a June 30, 2026 contract change date; 2028 for crops with earlier dates), FCIC builds the One Big Beautiful Bill changes into the SCO endorsement, raising the maximum SCO coverage level from 86% to 90%, and updates the ECO and MCO endorsements to match.",
+   "why": "SCO up to 90% with the higher subsidy changes how SCO and ECO stack for 2027; expect more clients to ask about combining them.",
+   "crops": [
+    "Corn",
+    "Soybeans",
+    "Wheat"
+   ],
+   "states": [],
+   "topics": [
+    "SCO",
+    "ECO",
+    "MCO",
+    "2027 crop year",
+    "Policy change"
+   ],
+   "impact": "high"
+  },
+  {
+   "date": "2025-08-20",
+   "source": "USDA RMA",
+   "title": "MGR-25-006: One Big Beautiful Bill Act changes to crop insurance (background)",
+   "url": "https://www.rma.usda.gov/policy-procedure/bulletins-memos/managers-bulletin/mgr-25-006-one-big-beautiful-bill-act-amendment",
+   "summary": "RMA implemented the One Big Beautiful Bill Act: SCO premium subsidy rose from 65% to 80% (also applied to similar coverages such as ECO), SCO's maximum coverage rises to 90% from the 2027 crop year, and beginning farmers get extra subsidy (15 points for the first two years, then 13, 11 and 10) for up to 10 crop years.",
+   "why": "This is the main reason ECO and SCO adoption jumped in 2025–2026 in this database.",
+   "crops": [
+    "Corn",
+    "Soybeans",
+    "Wheat"
+   ],
+   "states": [],
+   "topics": [
+    "SCO",
+    "ECO",
+    "Premium subsidy",
+    "Beginning farmers"
+   ],
+   "impact": "high"
+  }
+ ],
+ "baseline": {
+  "headline": "2026: a smaller U.S. corn crop, a record soybean crop, and the losses concentrating in Kansas and the Dakotas",
+  "points": [
+   "NASS's November forecast puts U.S. corn at 179.6 bu/ac, 6.9 bu below 2025's record 186.5, and soybeans at a record 53.3 bu/ac.",
+   "The shortfalls are regional. Corn yields are forecast down 15–18% in Kansas, North Dakota and South Dakota and about 5–7% in Illinois and Nebraska, while Iowa, Ohio, Kentucky and Minnesota are above 2025.",
+   "Insurance exposure follows: the 13 states insure about $92B of 2026 corn and soybean liability. Indemnities reported to date are already largest in Kansas, North Dakota, Nebraska and South Dakota corn, the same places NASS shows the deepest yield cuts.",
+   "Policy is pushing coverage up: with SCO and ECO subsidized at 80%, ECO covered a majority of insured corn acres in 85 of Iowa's 99 counties in 2026 (median county: 65%), and SCO can reach 90% coverage from 2027.",
+   "Markets: the November WASDE cut corn ending stocks to 1.758 billion bushels and soybean stocks to 300 million. Those balance sheets will shape futures during February 2027 price discovery."
+  ],
+  "exposureNote": "2026 figures are from RMA Summary of Business data (Iowa: report exports of Nov 23, 2026; other states: RMA data files of Nov 9, 2026). Indemnities are reported to date and will rise as claims are settled.",
+  "exposure": [
+   {
+    "st": "IA",
+    "crop": "Corn",
+    "acres": 12582610,
+    "liab": 11223696404,
+    "prem": 871457878,
+    "indem": 12379325
+   },
+   {
+    "st": "IA",
+    "crop": "Soybeans",
+    "acres": 9420259,
+    "liab": 5634826466,
+    "prem": 420191682,
+    "indem": 10639289
+   },
+   {
+    "st": "IL",
+    "crop": "Corn",
+    "acres": 10050218,
+    "liab": 9065932236,
+    "prem": 749551807,
+    "indem": 23652457
+   },
+   {
+    "st": "IL",
+    "crop": "Soybeans",
+    "acres": 9511691,
+    "liab": 5913027545,
+    "prem": 381172996,
+    "indem": 23756364
+   },
+   {
+    "st": "IN",
+    "crop": "Corn",
+    "acres": 4617686,
+    "liab": 3881088419,
+    "prem": 345576973,
+    "indem": 16549900
+   },
+   {
+    "st": "IN",
+    "crop": "Soybeans",
+    "acres": 4859530,
+    "liab": 2873319492,
+    "prem": 225244973,
+    "indem": 16488804
+   },
+   {
+    "st": "KS",
+    "crop": "Corn",
+    "acres": 6779901,
+    "liab": 3332440103,
+    "prem": 529123398,
+    "indem": 109234119
+   },
+   {
+    "st": "KS",
+    "crop": "Soybeans",
+    "acres": 4634309,
+    "liab": 1692984912,
+    "prem": 247786817,
+    "indem": 46342732
+   },
+   {
+    "st": "KY",
+    "crop": "Corn",
+    "acres": 1363544,
+    "liab": 1032445947,
+    "prem": 118956144,
+    "indem": 3711247
+   },
+   {
+    "st": "KY",
+    "crop": "Soybeans",
+    "acres": 1639498,
+    "liab": 846203354,
+    "prem": 91643280,
+    "indem": 7658979
+   },
+   {
+    "st": "MI",
+    "crop": "Corn",
+    "acres": 1790967,
+    "liab": 1184667923,
+    "prem": 102576060,
+    "indem": 4563659
+   },
+   {
+    "st": "MI",
+    "crop": "Soybeans",
+    "acres": 1747958,
+    "liab": 810370754,
+    "prem": 80815409,
+    "indem": 4181710
+   },
+   {
+    "st": "MN",
+    "crop": "Corn",
+    "acres": 8450313,
+    "liab": 6902606495,
+    "prem": 623341446,
+    "indem": 26282284
+   },
+   {
+    "st": "MN",
+    "crop": "Soybeans",
+    "acres": 7141854,
+    "liab": 3590220902,
+    "prem": 354179222,
+    "indem": 24927025
+   },
+   {
+    "st": "MO",
+    "crop": "Corn",
+    "acres": 3401038,
+    "liab": 2227374563,
+    "prem": 279874777,
+    "indem": 20657581
+   },
+   {
+    "st": "MO",
+    "crop": "Soybeans",
+    "acres": 5563867,
+    "liab": 2441091570,
+    "prem": 268551647,
+    "indem": 31770609
+   },
+   {
+    "st": "ND",
+    "crop": "Corn",
+    "acres": 4815800,
+    "liab": 2774069325,
+    "prem": 418782288,
+    "indem": 98674684
+   },
+   {
+    "st": "ND",
+    "crop": "Soybeans",
+    "acres": 6903389,
+    "liab": 2456368837,
+    "prem": 375752476,
+    "indem": 66722448
+   },
+   {
+    "st": "NE",
+    "crop": "Corn",
+    "acres": 9713393,
+    "liab": 7256406891,
+    "prem": 699795090,
+    "indem": 88052171
+   },
+   {
+    "st": "NE",
+    "crop": "Soybeans",
+    "acres": 5112516,
+    "liab": 2898973667,
+    "prem": 247354898,
+    "indem": 13763558
+   },
+   {
+    "st": "OH",
+    "crop": "Corn",
+    "acres": 2879692,
+    "liab": 2219325232,
+    "prem": 195041132,
+    "indem": 9544582
+   },
+   {
+    "st": "OH",
+    "crop": "Soybeans",
+    "acres": 4072059,
+    "liab": 2188563690,
+    "prem": 181485595,
+    "indem": 14845503
+   },
+   {
+    "st": "SD",
+    "crop": "Corn",
+    "acres": 6446672,
+    "liab": 4324121895,
+    "prem": 612552774,
+    "indem": 86369433
+   },
+   {
+    "st": "SD",
+    "crop": "Soybeans",
+    "acres": 5385058,
+    "liab": 2435842755,
+    "prem": 309919406,
+    "indem": 27859832
+   },
+   {
+    "st": "WI",
+    "crop": "Corn",
+    "acres": 3198450,
+    "liab": 2253186809,
+    "prem": 226464479,
+    "indem": 9945047
+   },
+   {
+    "st": "WI",
+    "crop": "Soybeans",
+    "acres": 1781889,
+    "liab": 860812144,
+    "prem": 94129748,
+    "indem": 4220956
+   }
+  ],
+  "nass": [
+   {
+    "st": "IL",
+    "corn": [
+     214.0,
+     200.0
+    ],
+    "soy": [
+     62.5,
+     64.0
+    ]
+   },
+   {
+    "st": "IN",
+    "corn": [
+     204.0,
+     195.0
+    ],
+    "soy": [
+     59.5,
+     63.0
+    ]
+   },
+   {
+    "st": "IA",
+    "corn": [
+     210.0,
+     219.0
+    ],
+    "soy": [
+     63.5,
+     65.0
+    ]
+   },
+   {
+    "st": "KS",
+    "corn": [
+     145.0,
+     124.0
+    ],
+    "soy": [
+     48.5,
+     30.0
+    ]
+   },
+   {
+    "st": "KY",
+    "corn": [
+     167.0,
+     189.0
+    ],
+    "soy": [
+     42.0,
+     54.0
+    ]
+   },
+   {
+    "st": "MI",
+    "corn": [
+     178.0,
+     170.0
+    ],
+    "soy": [
+     48.5,
+     50.0
+    ]
+   },
+   {
+    "st": "MN",
+    "corn": [
+     201.0,
+     204.0
+    ],
+    "soy": [
+     52.5,
+     54.0
+    ]
+   },
+   {
+    "st": "MO",
+    "corn": [
+     185.0,
+     176.0
+    ],
+    "soy": [
+     50.0,
+     46.0
+    ]
+   },
+   {
+    "st": "NE",
+    "corn": [
+     194.0,
+     184.0
+    ],
+    "soy": [
+     65.5,
+     62.0
+    ]
+   },
+   {
+    "st": "ND",
+    "corn": [
+     158.0,
+     129.0
+    ],
+    "soy": [
+     34.5,
+     33.0
+    ]
+   },
+   {
+    "st": "OH",
+    "corn": [
+     184.0,
+     200.0
+    ],
+    "soy": [
+     53.0,
+     62.0
+    ]
+   },
+   {
+    "st": "SD",
+    "corn": [
+     171.0,
+     153.0
+    ],
+    "soy": [
+     47.0,
+     45.0
+    ]
+   },
+   {
+    "st": "WI",
+    "corn": [
+     188.0,
+     184.0
+    ],
+    "soy": [
+     56.0,
+     54.0
+    ]
+   }
+  ],
+  "nassSource": "https://esmis.nal.usda.gov/sites/default/release-files/796144/crop1126.txt"
+ },
+ "outlook": [
+  {
+   "title": "2026 claims will keep concentrating in Kansas, the Dakotas and Nebraska",
+   "confidence": "Medium",
+   "text": "NASS forecasts the deepest yield shortfalls there (Kansas corn 124 bu/ac vs 145 in 2025; North Dakota 129 vs 158; South Dakota 153 vs 171; Kansas soybeans 30 vs 48.5), and indemnities reported so far already lead in those states. Expect their 2026 loss ratios to finish well above the 13-state average as claims are settled. Revenue Protection payments also depend on the harvest price versus the projected price, so the final size is uncertain.",
+   "watch": [
+    "Monthly RMA Summary of Business updates for 2026 indemnities",
+    "NASS Crop Production Annual Summary in January 2027",
+    "County yields as RMA publishes them"
+   ]
+  },
+  {
+   "title": "ECO and SCO adoption will likely rise again for 2027",
+   "confidence": "Medium–High",
+   "text": "Both endorsements now carry an 80% premium subsidy, and SCO coverage can reach 90% from the 2027 crop year. In this database ECO's share of insured corn acres climbed from single digits in 2021 to a majority of acres in 85 of 99 Iowa counties in 2026. With the subsidy in place, more growers are likely to add SCO or combine SCO and ECO.",
+   "watch": [
+    "2027 sales closing (typically March 15 for corn and soybeans in these states)",
+    "Summer 2027 Summary of Business data for 2027 adoption"
+   ]
+  },
+  {
+   "title": "Prevented planting +5% requests will return for 2027",
+   "confidence": "High",
+   "text": "PM-26-076 lets producers who previously carried PF re-elect it for the 2027 crop year where the contract change date is November 30, 2026. Expect existing customers to ask for it back; it must be elected by the sales closing date.",
+   "watch": [
+    "RMA's 2027 Prevented Planting Standards Handbook, paragraph 25",
+    "Your book: policyholders who carried PF before it was removed"
+   ]
+  },
+  {
+   "title": "2027 projected prices: tighter corn stocks lean supportive, but direction is uncertain",
+   "confidence": "Low",
+   "text": "The November WASDE cut corn ending stocks to 1.758 billion bushels (stocks-to-use about 10.8%) and soybean stocks to 300 million, with season-average prices of $4.60 for corn and $12.10 for soybeans. 2027 projected prices are set from futures during the February 2027 price discovery period, so the next three WASDE reports and South American crop news matter most. This is a scenario, not a price forecast or financial advice.",
+   "watch": [
+    "December, January and February WASDE reports",
+    "December 2027 corn and November 2027 soybean futures during February 2027"
+   ]
+  }
+ ],
+ "dates": [
+  {
+   "when": "Within 72 hours of discovering damage",
+   "what": "Report crop damage to the crop insurance agent; follow up in writing within 15 days (per USDA's Minnesota flooding release)",
+   "url": "https://www.rma.usda.gov/news-events/news/2026/st-paul-minnesota/usda-offers-disaster-assistance-agricultural-producers-3"
+  },
+  {
+   "when": "January 2027",
+   "what": "NASS Crop Production 2026 Annual Summary (final 2026 state yields)",
+   "url": "https://www.nass.usda.gov/"
+  },
+  {
+   "when": "February 2027",
+   "what": "Price discovery period that sets 2027 projected prices for corn and soybean Revenue Protection (typical timing for these states; confirm in the actuarial documents)",
+   "url": "https://www.rma.usda.gov/"
+  },
+  {
+   "when": "March 1, 2027",
+   "what": "FSA deadline to file 2026 Livestock Indemnity Program and ELAP notices of loss (Minnesota release)",
+   "url": "https://www.rma.usda.gov/news-events/news/2026/st-paul-minnesota/usda-offers-disaster-assistance-agricultural-producers-3"
+  },
+  {
+   "when": "2027 sales closing date (typically March 15 for spring crops)",
+   "what": "Last day to elect 2027 coverage, including SCO/ECO and re-electing Prevented Planting +5% (PF)",
+   "url": "https://www.rma.usda.gov/policy-procedure/bulletins-memos/product-management-bulletin/pm-26-076-reinstating-prevented"
+  }
+ ],
+ "sources": [
+  "https://www.rma.usda.gov/news-events",
+  "https://www.rma.usda.gov/news-events/rma-latest-announcements",
+  "https://esmis.nal.usda.gov/sites/default/release-files/796144/crop1126.txt",
+  "https://esmis.nal.usda.gov/sites/default/release-files/796142/wasde1126.pdf",
+  "https://esmis.nal.usda.gov/sites/default/release-files/796150/wwcb4626.pdf"
+ ]
+}

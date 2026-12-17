@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Approvals · AgriSource Crop Insurance Database</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="assets/css/auth.css">
+</head>
+<body>
+<div class="admin">
+ <header>
+  <div class="brand"><img src="assets/img/agrisource_logo.jpeg" alt=""><div><b>AgriSource</b><br><span>Approvals</span></div></div>
+  <div class="acts"><a class="btn sec" href="index.html">Back to the database</a><button class="btn sec" type="button" id="out">Sign out</button></div>
+ </header>
+ <p class="msg" id="msg" hidden role="status"></p>
+
+ <section class="panel" id="pPeople" hidden>
+  <h2>People</h2>
+  <p class="note">New sign-ups wait here until you approve them. Approved people can use the database; denied people can't sign in to it. Admins can approve others.</p>
+  <div class="filters" role="group" aria-label="Show">
+   <button type="button" data-f="pending" aria-pressed="true">Waiting <span id="nPend"></span></button>
+   <button type="button" data-f="approved" aria-pressed="false">Approved</button>
+   <button type="button" data-f="denied" aria-pressed="false">Denied</button>
+   <button type="button" data-f="all" aria-pressed="false">Everyone</button>
+  </div>
+  <div class="scroll"><table><thead><tr><th>Name</th><th>Email</th><th>Office</th><th>Reason given</th><th>Signed up</th><th>Status</th><th>Role</th><th>Actions</th></tr></thead><tbody id="rows"></tbody></table></div>
+ </section>
+
+ <section class="panel" id="pPre" hidden>
+  <h2>Pre-approve an email</h2>
+  <p class="note">Add someone's email before they sign up. When they create an account with it, they're approved automatically.</p>
+  <form id="fPre" class="row" novalidate>
+   <label>Email<input type="email" id="preEmail" required></label>
+   <label style="flex:0 1 160px">Role<select id="preRole" style="font-family:inherit;font-size:16px;font-weight:400;padding:11px;border:1px solid var(--rule);border-radius:9px;background:var(--bg);color:var(--ink)"><option value="agent">Agent</option><option value="admin">Admin</option></select></label>
+   <button class="btn" type="submit">Pre-approve</button>
+  </form>
+  <div class="scroll" style="margin-top:12px"><table><thead><tr><th>Email</th><th>Role</th><th>Added</th><th></th></tr></thead><tbody id="preRows"></tbody></table></div>
+ </section>
+
+ <section class="panel" id="pNo" hidden><h2>Admins only</h2><p>This page is for AgriSource administrators. <a href="index.html">Back to the database</a></p></section>
+</div>
+<script src="assets/js/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script>
+{
+ const $=s=>document.querySelector(s),CFG=window.CIM_CONFIG||{};
+ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const when=t=>t?new Date(t).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):'';
+ const msg=(t,ok)=>{const m=$('#msg');m.hidden=!t;m.textContent=t||'';m.className='msg '+(ok?'ok':'err')};
+ let F='pending',P=[],ME=null;
+ const sb=window.supabase.createClient(CFG.SUPABASE_URL,(CFG.SUPABASE_KEY||CFG.SUPABASE_ANON_KEY),{auth:{persistSession:true,autoRefreshToken:true}});
+
+ async function start(){
+  const {data}=await sb.auth.getSession();if(!data.session){location.replace('login.html');return}
+  ME=data.session.user;
+  const {data:me}=await sb.from('profiles').select('status,role').eq('id',ME.id).maybeSingle();
+  if(!me||me.status!=='approved'||me.role!=='admin'){$('#pNo').hidden=false;return}
+  $('#pPeople').hidden=false;$('#pPre').hidden=false;await load();await loadPre();
+ }
+ async function load(){
+  const {data,error}=await sb.from('profiles').select('*').order('created_at',{ascending:false});
+  if(error){msg('Could not load people: '+error.message);return}P=data||[];draw()}
+ function draw(){
+  const n=P.filter(p=>p.status==='pending').length;$('#nPend').textContent=n?'('+n+')':'';
+  const R=P.filter(p=>F==='all'||p.status===F);
+  $('#rows').innerHTML=R.length?R.map(p=>{const self=p.id===ME.id;
+   const b=(act,label,cls)=>`<button type="button" class="btn ${cls||'sec'}" data-id="${esc(p.id)}" data-act="${act}">${label}</button>`;
+   const acts=self?'<span class="note">You</span>':p.status==='pending'?b('approve','Approve','')+b('deny','Deny'):p.status==='approved'?(p.role==='admin'?b('agent','Make agent'):b('admin','Make admin'))+b('deny','Remove access'):b('approve','Approve');
+   return`<tr><td>${esc(p.full_name)||'<span class="note">—</span>'}</td><td>${esc(p.email)}</td><td>${esc(p.office)}</td><td>${esc(p.note)}</td><td>${when(p.created_at)}</td><td><span class="pill ${esc(p.status)}">${esc(p.status)}</span></td><td>${esc(p.role)}</td><td><div class="acts">${acts}</div></td></tr>`}).join(''):`<tr><td colspan="8" class="note">${F==='pending'?'No one is waiting for approval.':'No one here.'}</td></tr>`}
+ async function loadPre(){const {data}=await sb.from('preapproved_emails').select('*').order('added_at',{ascending:false});
+  $('#preRows').innerHTML=(data||[]).length?data.map(r=>`<tr><td>${esc(r.email)}</td><td>${esc(r.role)}</td><td>${when(r.added_at)}</td><td><button type="button" class="btn sec" data-pre="${esc(r.email)}">Remove</button></td></tr>`).join(''):'<tr><td colspan="4" class="note">None yet.</td></tr>'}
+
+ document.querySelector('.filters').addEventListener('click',e=>{const t=e.target.closest('[data-f]');if(!t)return;F=t.dataset.f;document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',String(x===t)));draw()});
+ $('#rows').addEventListener('click',async e=>{const t=e.target.closest('[data-act]');if(!t)return;const p=P.find(x=>x.id===t.dataset.id);if(!p)return;
+  const A={approve:['approved',null,'Approved '],deny:['denied',null,'Access removed for '],admin:['approved','admin','Made admin: '],agent:['approved','agent','Made agent: ']}[t.dataset.act];
+  t.disabled=true;const {error}=await sb.rpc('set_user_status',{target:p.id,new_status:A[0],new_role:A[1]});
+  if(error){msg(error.message);t.disabled=false;return}msg(A[2]+(p.full_name||p.email)+'.',true);await load()});
+ $('#fPre').addEventListener('submit',async e=>{e.preventDefault();const em=$('#preEmail').value.trim().toLowerCase();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){msg('Enter a valid email.');return}
+  const {error}=await sb.from('preapproved_emails').upsert({email:em,role:$('#preRole').value,added_by:ME.id});if(error){msg(error.message);return}
+  $('#preEmail').value='';msg('Pre-approved '+em+'. They can sign up any time.',true);loadPre()});
+ $('#preRows').addEventListener('click',async e=>{const t=e.target.closest('[data-pre]');if(!t)return;await sb.from('preapproved_emails').delete().eq('email',t.dataset.pre);loadPre()});
+ $('#out').onclick=async()=>{await sb.auth.signOut();location.replace('login.html')};
+ if(!CFG.SUPABASE_URL||/YOUR-PROJECT-ID/.test(CFG.SUPABASE_URL)){msg('Fill in assets/js/config.js first (setup guide, step 5).')}else start();
+}
+</script>
+</body>
+</html>

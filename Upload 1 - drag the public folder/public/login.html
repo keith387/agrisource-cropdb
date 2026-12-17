@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in · AgriSource Crop Insurance Database</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="assets/css/auth.css">
+</head>
+<body>
+<main class="wrap">
+ <div class="card">
+  <div class="brand"><img src="assets/img/agrisource_logo.jpeg" alt=""><b>AgriSource</b><span>Crop Insurance Database</span></div>
+
+  <!-- sign in / create account / reset -->
+  <section id="vForms">
+   <div class="tabs" role="tablist">
+    <button type="button" role="tab" id="tIn" aria-selected="true" aria-controls="fIn">Sign in</button>
+    <button type="button" role="tab" id="tUp" aria-selected="false" aria-controls="fUp">Request access</button>
+   </div>
+   <p class="msg" id="msg" hidden role="alert"></p>
+
+   <form id="fIn" novalidate>
+    <label>Email<input type="email" id="inEmail" autocomplete="username" required></label>
+    <label>Password<input type="password" id="inPass" autocomplete="current-password" required></label>
+    <button class="btn" type="submit" id="inGo">Sign in</button>
+    <button class="link" type="button" id="forgot">Forgot your password?</button>
+   </form>
+
+   <form id="fUp" novalidate hidden>
+    <p class="note">New here? Create an account. An AgriSource administrator reviews every request before you can use the database.</p>
+    <label>Full name<input type="text" id="upName" autocomplete="name" required></label>
+    <label>Work email<input type="email" id="upEmail" autocomplete="email" required></label>
+    <label>Office <span class="opt">(optional)</span><input type="text" id="upOffice" autocomplete="organization-title"></label>
+    <label>Why do you need access? <span class="opt">(optional)</span><textarea id="upNote" maxlength="300"></textarea></label>
+    <label>Password <span class="opt">(at least 10 characters)</span><input type="password" id="upPass" autocomplete="new-password" minlength="10" required></label>
+    <button class="btn" type="submit" id="upGo">Request access</button>
+   </form>
+
+   <form id="fReset" novalidate hidden>
+    <p>Enter your email and we will send a link to set a new password.</p>
+    <label>Email<input type="email" id="rsEmail" autocomplete="username" required></label>
+    <button class="btn" type="submit" id="rsGo">Send reset link</button>
+    <button class="link" type="button" id="rsBack">Back to sign in</button>
+   </form>
+
+   <form id="fNewPass" novalidate hidden>
+    <h1>Set a new password</h1>
+    <label>New password <span class="opt">(at least 10 characters)</span><input type="password" id="npPass" autocomplete="new-password" minlength="10" required></label>
+    <button class="btn" type="submit" id="npGo">Save password</button>
+   </form>
+  </section>
+
+  <!-- states -->
+  <section class="state" id="vCheck" hidden><h1>Check your email</h1><p>We sent a confirmation link to <b id="ckEmail"></b>. Click it, then an administrator will review your request. You'll be able to sign in once it's approved.</p><button class="link" type="button" data-back>Back to sign in</button></section>
+  <section class="state" id="vPending" hidden><h1>Waiting for approval</h1><p>Your account <b class="who"></b> is set up. An AgriSource administrator needs to approve it before you can open the database. Try again later, or contact your office.</p><div style="display:grid;gap:8px"><button class="btn" type="button" id="pendRetry">Check again</button><button class="btn sec" type="button" data-signout>Sign out</button></div></section>
+  <section class="state" id="vDenied" hidden><h1>Access not approved</h1><p>The account <b class="who"></b> doesn't have access to this database. If you think this is a mistake, contact an AgriSource administrator.</p><button class="btn sec" type="button" data-signout>Sign out</button></section>
+  <section class="state" id="vSetup" hidden><h1>Setup needed</h1><p>The Supabase settings in <code>assets/js/config.js</code> haven't been filled in yet. See step 5 of the setup guide.</p></section>
+
+  <p class="foot">For AgriSource staff and approved users only. Estimates from public USDA data.</p>
+ </div>
+</main>
+<script src="assets/js/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script>
+{
+ const $=s=>document.querySelector(s),CFG=window.CIM_CONFIG||{};
+ const views=['vForms','vCheck','vPending','vDenied','vSetup'];
+ const show=id=>views.forEach(v=>$('#'+v).hidden=v!==id);
+ const forms=['fIn','fUp','fReset','fNewPass'];
+ const form=id=>{forms.forEach(f=>$('#'+f).hidden=f!==id);$('#tIn').setAttribute('aria-selected',String(id==='fIn'));$('#tUp').setAttribute('aria-selected',String(id==='fUp'));$('.tabs').hidden=!(id==='fIn'||id==='fUp');msg('')};
+ const msg=(t,ok)=>{const m=$('#msg');m.hidden=!t;m.textContent=t||'';m.className='msg '+(ok?'ok':'err')};
+ const busy=(b,on,label)=>{b.disabled=on;if(label)b.textContent=label};
+ const params=new URLSearchParams(location.search),next=params.get('next')||'';
+ const goApp=()=>location.replace('index.html'+(next.startsWith('#')?next:''));
+ const nice=e=>{const t=String(e?.message||e||'');if(/Invalid login credentials/i.test(t))return'That email and password don’t match. Check them, or use “Forgot your password?”.';if(/Email not confirmed/i.test(t))return'Please confirm your email first: open the link we sent you, then sign in.';if(/already registered|already been registered/i.test(t))return'There is already an account with that email. Sign in, or use “Forgot your password?”.';if(/agrisourceonline/i.test(t))return t;if(/rate limit|too many/i.test(t))return'Too many tries. Please wait a minute and try again.';if(/Password should be/i.test(t))return'Please choose a longer password (at least 10 characters).';return'Something went wrong: '+t};
+
+ if(!window.supabase||!CFG.SUPABASE_URL||/YOUR-PROJECT-ID/.test(CFG.SUPABASE_URL)){show('vSetup')}
+ else{
+  const sb=window.supabase.createClient(CFG.SUPABASE_URL,(CFG.SUPABASE_KEY||CFG.SUPABASE_ANON_KEY),{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+  const here=location.origin+location.pathname;
+
+  async function route(){
+   const {data}=await sb.auth.getSession();const s=data.session;
+   if(!s){show('vForms');form('fIn');if(params.get('state')==='denied')msg('Your access to the database has been removed or not approved. Contact an AgriSource administrator if you think this is a mistake.');return}
+   const {data:p,error}=await sb.from('profiles').select('email,full_name,status').eq('id',s.user.id).maybeSingle();
+   document.querySelectorAll('.who').forEach(e=>e.textContent=(p&&(p.full_name?p.full_name+' ('+p.email+')':p.email))||s.user.email);
+   if(error){show('vForms');form('fIn');msg('Could not check your access. Please try again.');return}
+   if(p&&p.status==='approved'){goApp();return}
+   show(p&&p.status==='denied'?'vDenied':'vPending');
+  }
+
+  sb.auth.onAuthStateChange((ev)=>{if(ev==='PASSWORD_RECOVERY'){show('vForms');form('fNewPass')}});
+
+  $('#tIn').onclick=()=>form('fIn');$('#tUp').onclick=()=>form('fUp');
+  $('#forgot').onclick=()=>{form('fReset');$('#rsEmail').value=$('#inEmail').value};
+  $('#rsBack').onclick=()=>form('fIn');
+  document.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>{show('vForms');form('fIn')});
+  document.querySelectorAll('[data-signout]').forEach(b=>b.onclick=async()=>{await sb.auth.signOut();show('vForms');form('fIn')});
+  $('#pendRetry').onclick=route;
+
+  $('#fIn').onsubmit=async e=>{e.preventDefault();const b=$('#inGo'),em=$('#inEmail').value.trim(),pw=$('#inPass').value;if(!em||!pw){msg('Enter your email and password.');return}
+   busy(b,true,'Signing in…');const {error}=await sb.auth.signInWithPassword({email:em,password:pw});busy(b,false,'Sign in');if(error){msg(nice(error));return}route()};
+
+  $('#fUp').onsubmit=async e=>{e.preventDefault();const b=$('#upGo'),name=$('#upName').value.trim(),em=$('#upEmail').value.trim(),pw=$('#upPass').value;
+   if(!name||!em){msg('Enter your name and work email.');return}if(pw.length<10){msg('Please choose a password of at least 10 characters.');return}
+   busy(b,true,'Sending…');const {data,error}=await sb.auth.signUp({email:em,password:pw,options:{emailRedirectTo:here,data:{full_name:name,office:$('#upOffice').value.trim(),note:$('#upNote').value.trim()}}});busy(b,false,'Request access');
+   if(error){msg(nice(error));return}
+   if(data.session){route();return}            /* email confirmation turned off: go straight to "waiting" */
+   $('#ckEmail').textContent=em;show('vCheck')};
+
+  $('#fReset').onsubmit=async e=>{e.preventDefault();const b=$('#rsGo'),em=$('#rsEmail').value.trim();if(!em){msg('Enter your email.');return}
+   busy(b,true,'Sending…');const {error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:here});busy(b,false,'Send reset link');
+   if(error){msg(nice(error));return}msg('If that email has an account, a reset link is on its way. Check your inbox.',true)};
+
+  $('#fNewPass').onsubmit=async e=>{e.preventDefault();const b=$('#npGo'),pw=$('#npPass').value;if(pw.length<10){msg('Please choose a password of at least 10 characters.');return}
+   busy(b,true,'Saving…');const {error}=await sb.auth.updateUser({password:pw});busy(b,false,'Save password');if(error){msg(nice(error));return}route()};
+
+  const st=params.get('state');
+  if(/type=recovery/.test(location.hash)){show('vForms');form('fNewPass')}else route().then(()=>{if(st==='error')msg('Could not check your access. Please sign in again.')});
+ }
+}
+</script>
+</body>
+</html>
