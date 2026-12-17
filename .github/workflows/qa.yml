@@ -1,0 +1,51 @@
+# Runs the automatic checks on every change and every weekday morning.
+# Results: GitHub > your repository > Actions tab. A red X means something needs a look.
+name: Daily bug check
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '17 12 * * 1-5'   # 6:17 AM Central (12:17 UTC) on weekdays
+  workflow_dispatch: {}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install test browser
+        run: |
+          pip install playwright==1.47.0
+          python -m playwright install --with-deps chromium
+      - name: Start a local copy of the site
+        run: |
+          cd public && python -m http.server 8777 > /dev/null 2>&1 &
+          sleep 2
+      - name: Sign-in and approval flow
+        run: python qa/qa_signin.py http://localhost:8777/
+      - name: Every tab, every dropdown (quick)
+        run: python qa/qa_sweep.py http://localhost:8777/ qa_sweep.json --quick
+      - name: Map numbers vs USDA source files
+        run: python qa/qa_accuracy.py http://localhost:8777/ public
+      - name: Fail if anything broke
+        run: |
+          python - <<'EOF'
+          import json, sys
+          r = json.load(open('qa_sweep.json'))
+          bad = r['errors'] + r['select_errors']
+          for v, d in r['views'].items():
+              for tag, x in d.items():
+                  bad += [f"{v} {k}: {i}" for k in ('bad', 'links', 'over') for i in x.get(k, [])]
+          print('\n'.join(bad) or 'All clear')
+          sys.exit(1 if bad else 0)
+          EOF
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qa-results
+          path: qa_sweep.json
